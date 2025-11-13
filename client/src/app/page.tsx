@@ -11,7 +11,7 @@ const Home = () => {
                 Kyra Assets Management
               </h1>
               <div className="mt-10 flex items-center justify-center gap-x-6">
-                <Button href="/brands">Get started</Button>
+                <Button href="/brands" label="Get started" />
               </div>
             </div>
           </div>
