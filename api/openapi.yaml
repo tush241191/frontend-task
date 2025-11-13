@@ -1,0 +1,166 @@
+openapi: 3.0.0
+info:
+  title: Kyra Asset Management API
+  version: 1.0.0
+  description: Auto-generated API documentation from route files
+servers:
+  -
+      url: "http://localhost:8080"
+      description: Development server
+paths:
+  /api/assets/{assetId}/comments:
+    get:
+      summary: GET /api/assets/{assetId}/comments
+      description: Perform GET operation on /api/assets/{assetId}/comments
+      operationId: getApiAssetsAssetIdComments
+      tags:
+        - Assets
+      responses:
+        200:
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+        400:
+          description: Asset ID is required
+          content:
+            application/json:
+              schema:
+                $ref: #/components/schemas/Error
+        404:
+          description: Asset not found
+          content:
+            application/json:
+              schema:
+                $ref: #/components/schemas/Error
+      parameters:
+        -
+            name: assetId
+            in: path
+            required: true
+            description: The assetId parameter
+            schema:
+              type: integer
+    post:
+      summary: POST /api/assets/{assetId}/comments
+      description: Perform POST operation on /api/assets/{assetId}/comments
+      operationId: postApiAssetsAssetIdComments
+      tags:
+        - Assets
+      responses:
+        200:
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+        400:
+          description: Asset ID is required
+          content:
+            application/json:
+              schema:
+                $ref: #/components/schemas/Error
+        404:
+          description: Asset not found
+          content:
+            application/json:
+              schema:
+                $ref: #/components/schemas/Error
+      parameters:
+        -
+            name: assetId
+            in: path
+            required: true
+            description: The assetId parameter
+            schema:
+              type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - comment
+              properties:
+                comment:
+                  type: string
+                  minLength: 1
+  /api/assets/{assetId}:
+    patch:
+      summary: * This endpoint is used to update an asset's status
+      description: "This endpoint is used to update an asset's status It expects a JSON body with the following fields: - status: string"
+      operationId: patchApiAssetsAssetId
+      tags:
+        - Assets
+      responses:
+        200:
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+        400:
+          description: Asset is not pending admin review
+          content:
+            application/json:
+              schema:
+                $ref: #/components/schemas/Error
+        404:
+          description: Asset not found
+          content:
+            application/json:
+              schema:
+                $ref: #/components/schemas/Error
+      parameters:
+        -
+            name: assetId
+            in: path
+            required: true
+            description: The assetId parameter
+            schema:
+              type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum:
+                    - AWAITING_ASSET
+                    - PENDING_ADMIN_REVIEW
+                    - PENDING_BRAND_REVIEW
+                    - APPROVED
+                    - REJECTED
+                    - 
+  /api/assets:
+    get:
+      summary: GET /api/assets
+      description: Perform GET operation on /api/assets
+      operationId: getApiAssets
+      tags:
+        - Assets
+      responses:
+        200:
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        statusCode:
+          type: integer
+          description: HTTP status code
+        statusMessage:
+          type: string
+          description: Error message

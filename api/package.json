@@ -2,9 +2,10 @@
   "name": "kyra-frontend-task",
   "private": true,
   "scripts": {
-    "dev": "nitro dev"
+    "dev": "nitro dev --port 8080"
   },
   "devDependencies": {
+    "@types/node": "^24.10.1",
     "h3": "^1.15.4",
     "nitropack": "^2.12.4",
     "unimport": "^5.5.0"
