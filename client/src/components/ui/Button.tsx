@@ -7,7 +7,7 @@ interface ButtonProps {
   children?: React.ReactNode;
   prefixIcon?: React.ReactNode;
   suffixIcon?: React.ReactNode;
-  variant?: "primary" | "secondary" | "outline" | "link";
+  variant?: "primary" | "secondary" | "outline" | "link" | "unstyled";
   className?: string;
   onClick?: () => void;
 }
@@ -23,8 +23,8 @@ const Button = ({
   onClick,
 }: ButtonProps) => {
   const baseStyles =
-    variant === "link"
-      ? "text-sm font-medium"
+    variant === "link" || variant === "unstyled"
+      ? ""
       : "rounded-md px-3.5 py-2.5 text-sm font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
   const variantStyles = {
@@ -35,6 +35,7 @@ const Button = ({
     outline:
       "border border-gray-300 bg-transparent text-gray-900 hover:bg-gray-50 focus-visible:outline-gray-600 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800",
     link: "text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300",
+    unstyled: "",
   };
 
   const combinedClassName = clsx(baseStyles, variantStyles[variant], className);

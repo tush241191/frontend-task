@@ -83,3 +83,6 @@ out/
 
 # Prettier
 .prettier-cache
+
+# Generated files
+src/lib/api

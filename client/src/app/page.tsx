@@ -3,7 +3,7 @@ import Button from "@/components/ui/Button";
 const Home = () => {
   return (
     <main>
-      <div className="h-screen bg-white dark:bg-gray-900">
+      <div className="mx-auto h-screen max-w-7xl bg-white dark:bg-black">
         <div className="isolate flex h-full items-center p-6 lg:p-8">
           <div className="mx-auto max-w-5xl py-32 sm:py-48 lg:py-56">
             <div className="text-center">
