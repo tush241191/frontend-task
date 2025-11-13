@@ -1,5 +1,5 @@
 const Loading = () => {
-  return <div>Loading asset details...</div>;
+  return <div>Loading brands...</div>;
 };
 
 export default Loading;
