@@ -36,7 +36,7 @@ const AssetDetailPage = async ({
         <BackButton href={`/brands/${brandId}`} />
 
         {/* Title centered */}
-        <h1 className="absolute left-1/2 -translate-x-1/2 text-lg font-semibold text-white">
+        <h1 className="absolute left-1/2 -translate-x-1/2 truncate px-12 text-center text-sm font-semibold text-white sm:text-base lg:text-lg">
           {asset.deliverable.brief.name}
         </h1>
 
@@ -45,17 +45,17 @@ const AssetDetailPage = async ({
       </div>
 
       {/* Main Layout */}
-      <div className="flex w-full flex-1 gap-6 p-6">
+      <div className="flex w-full flex-1 flex-col border border-white/10 bg-[#111112] lg:flex-row">
         {/* LEFT SIDE — Media, Sound, Caption */}
-        <div className="w-[60%]">
+        <div className="flex w-full px-4 py-4 sm:px-6 lg:w-[60%]">
           <AssetMediaSection asset={asset} />
         </div>
 
         {/* RIGHT SIDE — Overview + Messages */}
-        <div className="flex w-[40%] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#111112]">
+        <div className="flex w-full flex-col overflow-hidden border-t border-white/10 lg:w-[40%] lg:border-l lg:border-t-0">
           <Tabs defaultValue="overview" className="flex h-full flex-col">
             {/* Top Tabs */}
-            <TabsList className="grid grid-cols-2 rounded-none border-b border-white/10 bg-transparent">
+            <TabsList className="flex items-end space-x-4 rounded-none border-b border-white/10 bg-transparent pt-4 sm:pt-6">
               <TabsTrigger
                 value="overview"
                 className="!rounded-none data-[state=active]:border-b-2 data-[state=active]:border-green-400 data-[state=active]:text-green-400"
@@ -78,7 +78,7 @@ const AssetDetailPage = async ({
 
             {/* Messages Tab */}
             <TabsContent value="messages" className="flex-1 overflow-y-auto">
-              <AssetMessages />
+              <AssetMessages assetId={asset.id} />
             </TabsContent>
           </Tabs>
         </div>

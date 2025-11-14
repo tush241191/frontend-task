@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import clsx from "clsx";
 
@@ -7,7 +9,13 @@ interface ButtonProps {
   children?: React.ReactNode;
   prefixIcon?: React.ReactNode;
   suffixIcon?: React.ReactNode;
-  variant?: "primary" | "secondary" | "outline" | "link" | "unstyled";
+  variant?:
+    | "primary"
+    | "secondary"
+    | "outline"
+    | "link"
+    | "unstyled"
+    | "gradient";
   className?: string;
   onClick?: () => void;
 }
@@ -23,9 +31,9 @@ const Button = ({
   onClick,
 }: ButtonProps) => {
   const baseStyles =
-    variant === "link" || variant === "unstyled"
+    variant === "link" || variant === "unstyled" || variant === "gradient"
       ? ""
-      : "rounded-md px-3.5 py-2.5 text-sm font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+      : "rounded-full px-4 py-2.5 text-sm font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
   const variantStyles = {
     primary:
@@ -36,12 +44,13 @@ const Button = ({
       "border border-gray-300 bg-transparent text-gray-900 hover:bg-gray-50 focus-visible:outline-gray-600 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800",
     link: "text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300",
     unstyled: "",
+    gradient: "font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
   };
 
   const combinedClassName = clsx(baseStyles, variantStyles[variant], className);
 
   const content = (
-    <div className="flex items-center">
+    <div className="flex items-center justify-center gap-2">
       {prefixIcon && <span className="inline-flex">{prefixIcon}</span>}
       {label || children}
       {suffixIcon && <span className="inline-flex">{suffixIcon}</span>}

@@ -48,3 +48,10 @@ export interface AssetFilters {
   creatorId?: number;
   brandId?: number;
 }
+
+export interface Comment {
+  id: number;
+  name: string;
+  comment: string;
+  timestamp: string;
+}

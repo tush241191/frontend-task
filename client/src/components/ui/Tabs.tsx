@@ -35,7 +35,16 @@ export function TabsList({
   children: ReactNode;
   className?: string;
 }) {
-  return <div className={clsx("flex", className)}>{children}</div>;
+  return (
+    <div
+      className={clsx(
+        "flex items-center border-b border-white/10 px-4",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function TabsTrigger({
@@ -56,14 +65,20 @@ export function TabsTrigger({
     <button
       onClick={() => ctx.setActive(value)}
       className={clsx(
-        "flex-1 border-b border-transparent py-2 text-center text-sm font-medium transition",
-        isActive
-          ? "border-green-400 text-green-400"
-          : "text-gray-400 hover:text-gray-200",
+        "relative pb-1 text-sm font-medium transition-colors w-max",
+        isActive ? "text-green-400" : "text-gray-400 hover:text-gray-200",
         className
       )}
     >
       {children}
+
+      {/* Underline */}
+      <span
+        className={clsx(
+          "absolute -bottom-[1px] left-0 right-0 h-[2px] rounded-full transition-all",
+          isActive ? "w-full bg-green-400" : "w-0 bg-transparent"
+        )}
+      />
     </button>
   );
 }
