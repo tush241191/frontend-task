@@ -6,6 +6,9 @@ dist
 .output
 .nitro
 
+# Vercel
+.vercel
+
 # Data & Cache
 .data
 .cache

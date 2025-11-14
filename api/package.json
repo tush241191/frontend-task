@@ -2,7 +2,9 @@
   "name": "kyra-frontend-task",
   "private": true,
   "scripts": {
-    "dev": "nitro dev --port 8080"
+    "dev": "nitro dev --port 8080",
+    "build": "nitro build --preset vercel",
+    "preview": "node .output/server/index.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.10.1",

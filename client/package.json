@@ -9,8 +9,7 @@
     "lint": "next lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "generate:api": "openapi --input ../api/openapi.yaml --output ./src/lib/api --client axios",
-    "postinstall": "npm run generate:api"
+    "generate:api": "openapi --input ../api/openapi.yaml --output ./src/lib/api --client axios"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

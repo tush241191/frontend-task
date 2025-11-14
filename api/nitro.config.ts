@@ -4,4 +4,9 @@ import { defineNitroConfig } from "nitropack/config";
 export default defineNitroConfig({
   compatibilityDate: "latest",
   srcDir: "server",
+  vercel: {
+    config: {
+      runtime: "nodejs20.x",
+    },
+  },
 });
