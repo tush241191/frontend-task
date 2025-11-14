@@ -1,4 +1,5 @@
 import type { Asset } from "@/types";
+import Link from "next/link";
 import {
   ChatBubbleLeftIcon,
   HashtagIcon,
@@ -11,11 +12,13 @@ import Badge from "@/components/ui/Badge";
 
 interface AssetCardProps {
   asset: Asset;
+  brandId: string | number;
 }
 
-const AssetCard = ({ asset }: AssetCardProps) => {
+const AssetCard = ({ asset, brandId }: AssetCardProps) => {
   return (
-    <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-black shadow-sm transition-all hover:shadow-xl sm:rounded-2xl">
+    <Link href={`/brands/${brandId}/assets/${asset.id}`} className="block">
+      <div className="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-black shadow-sm transition-all hover:shadow-xl sm:rounded-2xl cursor-pointer">
       {/* Status Badge */}
       <div className="absolute left-2 top-2 z-20 sm:left-3 sm:top-3">
         <Badge
@@ -86,7 +89,8 @@ const AssetCard = ({ asset }: AssetCardProps) => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </Link>
   );
 };
 

@@ -40,7 +40,7 @@ const BrandsPage = () => {
         {/* Back Button and Header */}
         <div className="mb-8">
           <Button
-            onClick={() => router.back()}
+            onClick={() => router.push("/")}
             variant="link"
             label="Back"
             prefixIcon={<ChevronLeftIcon className="mr-2 h-4 w-4" />}

@@ -99,7 +99,7 @@ const BrandDetailPage = ({ params }: { params: Promise<{ id: string }> }) => {
           <div className="flex items-center gap-2 sm:gap-3">
             <ChevronLeftIcon
               className="h-5 w-5 flex-shrink-0 cursor-pointer text-gray-400 hover:text-gray-200 sm:h-6 sm:w-6"
-              onClick={() => router.back()}
+              onClick={() => router.push("/brands")}
             />
             <div className="min-w-0 flex-1">
               <h1 className="truncate text-xl font-bold text-gray-900 sm:text-2xl md:text-3xl dark:text-white">
@@ -193,7 +193,11 @@ const BrandDetailPage = ({ params }: { params: Promise<{ id: string }> }) => {
                       {/* Assets Grid */}
                       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                         {statusAssets.map((asset) => (
-                          <AssetCard key={asset.id} asset={asset} />
+                          <AssetCard
+                            key={asset.id}
+                            asset={asset}
+                            brandId={resolvedParams.id}
+                          />
                         ))}
                       </div>
                     </div>
